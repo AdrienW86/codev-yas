@@ -20,8 +20,8 @@ export default function Footer() {
               <span className="brand-name">codev<span>.</span></span>
             </Link>
             <p>Le digital plus clair, plus utile, plus humain.</p>
-            <Link className="footer-email" href="mailto:codev66000@gmail.com">
-              codev66000@gmail.com <span aria-hidden="true">↗</span>
+            <Link className="footer-email" href="mailto:contact@code-v.fr">
+              contact@code-v.fr <span aria-hidden="true">↗</span>
             </Link>
           </div>
 

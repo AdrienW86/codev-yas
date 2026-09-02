@@ -1,0 +1,343 @@
+.robot-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.robot-character {
+  position: relative;
+  width: 150px;
+  height: 190px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: robotFloat 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.3));
+  transition: transform 0.25s ease;
+}
+
+.robot-character:hover {
+  transform: scale(1.06);
+}
+
+.robot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 70px 70px 35px 35px;
+}
+
+/* Halo lumineux derrière le robot */
+.robot-glow {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(76, 220, 255, 0.22);
+  filter: blur(25px);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* Pastille en ligne */
+.robot-status {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #27d980;
+  box-shadow: 0 0 12px #27d980;
+}
+
+/* Expressions simulées par mouvements */
+.expression-happy .robot-image {
+  animation: happyMove 2.8s ease-in-out infinite;
+}
+
+.expression-neutral .robot-image {
+  animation: neutralMove 4s ease-in-out infinite;
+}
+
+.expression-thinking .robot-image {
+  animation: thinkingMove 1.1s ease-in-out infinite;
+}
+
+.expression-surprised .robot-image {
+  animation: surprisedMove 0.7s ease-in-out infinite;
+}
+
+.expression-waving .robot-image {
+  animation: waveMove 0.8s ease-in-out 2;
+}
+
+.robot-help-label {
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: white;
+  background: rgba(8, 19, 31, 0.9);
+  font-size: 13px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Fenêtre de discussion */
+.robot-chat {
+  width: min(360px, calc(100vw - 32px));
+  overflow: hidden;
+  border: 1px solid rgba(130, 220, 255, 0.3);
+  border-radius: 20px;
+  background: #101d2b;
+  color: white;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  animation: chatAppear 0.25s ease-out;
+}
+
+.robot-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px;
+  background: linear-gradient(135deg, #183d54, #102532);
+}
+
+.robot-chat-header strong,
+.robot-chat-header span {
+  display: block;
+}
+
+.robot-chat-header strong {
+  font-size: 16px;
+}
+
+.robot-chat-header span {
+  margin-top: 3px;
+  color: #9fd8e8;
+  font-size: 12px;
+}
+
+.close-button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.robot-chat-content {
+  min-height: 100px;
+  padding: 18px;
+}
+
+.robot-message {
+  width: fit-content;
+  max-width: 90%;
+  padding: 11px 13px;
+  border-radius: 14px 14px 14px 3px;
+  background: #20364a;
+  color: #e7faff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.robot-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.robot-chat-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid #31546b;
+  border-radius: 10px;
+  outline: none;
+  background: #172b3a;
+  color: white;
+}
+
+.robot-chat-form input::placeholder {
+  color: #8aa6b5;
+}
+
+.robot-chat-form button {
+  width: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: #51d9f0;
+  color: #08202b;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes robotFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes happyMove {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-2deg) translateY(-3px);
+  }
+}
+
+@keyframes neutralMove {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes thinkingMove {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+
+  50% {
+    transform: rotate(3deg) translateX(5px);
+  }
+}
+
+@keyframes surprisedMove {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08) translateY(-4px);
+  }
+}
+
+@keyframes waveMove {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-7deg) translateY(-5px);
+  }
+}
+
+@keyframes chatAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Adaptation mobile */
+@media (max-width: 600px) {
+  .robot-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .robot-character {
+    width: 115px;
+    height: 150px;
+  }
+
+  .robot-help-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-character,
+  .robot-image,
+  .robot-glow,
+  .robot-chat {
+    animation: none;
+  }
+}
+
+/* Bouton pour faire disparaître Cody */
+.hide-cody-button {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #101d2b;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+/* Bouton pour faire réapparaître Cody */
+.show-cody-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: #101d2b;
+  color: #51d9f0;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+}
+
+.show-cody-button:hover {
+  background: #1a2f44;
+}

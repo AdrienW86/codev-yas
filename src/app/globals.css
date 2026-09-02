@@ -98,3 +98,231 @@ h1 em { background: linear-gradient(100deg, var(--cyan), var(--blue)); -webkit-b
 @media (max-width: 520px) {
   .container { width: calc(100% - 36px); }.header-inner { min-height: 75px; }.brand-name { font-size: 20px; }.home-hero-inner { padding-top: 130px; }.home-hero h1 { font-size: 57px; }.hero-copy > p { font-size: 14px; }.hero-actions { align-items: stretch; flex-direction: column; }.button { width: 100%; }.hero-visual { min-height: 340px; margin-top: 30px; }.growth-card { padding: 19px; }.growth-value strong { font-size: 52px; }.floating-pill-top { top: 4px; left: -5px; }.floating-pill-bottom { right: -5px; bottom: 2px; }.benefits-inner { grid-template-columns: 1fr 1fr; gap: 13px 9px; }.benefits-inner span { gap: 8px; font-size: 11px; }.section { padding: 75px 0; }.section h2, .feature-layout h2, .seo-intro h2, .campaign-layout h2, .about-statement h2 { font-size: 43px; }.page-hero h1 { font-size: 55px; }.page-hero-content > p { font-size: 14px; }.advantage-row { padding: 24px 0; }.advantage-row h3 { font-size: 19px; }.advantage-row p { font-size: 12px; }.dark-cta-section { padding: 85px 0; }.centered-cta h2 { font-size: 49px; }.seo-stat-card { min-height: 300px; }.campaign-board { padding: 16px; }.board-message { min-height: 155px; font-size: 21px; }.board-metrics div { padding: 9px 7px; }.board-metrics strong { font-size: 16px; }.channel-row { grid-template-columns: 45px 1fr 25px; gap: 14px; }.channel-row h3 { font-size: 19px; }.contact-layout { gap: 55px; }.form-row { grid-template-columns: 1fr; gap: 19px; }.contact-form .button { width: auto; }.legal-grid { grid-template-columns: 1fr; }.footer-main { grid-template-columns: 1fr 1fr; gap: 40px 25px; }.footer-intro { grid-column: 1 / -1; }.footer-contact { grid-column: 1 / -1; }.footer-bottom { flex-direction: column; gap: 9px; }
 }
+
+/* Feed Facebook – design fondu et harmonieux */
+.facebook-section {
+  padding: 90px 0 60px;
+  background: var(--background);
+}
+
+.facebook-section-title {
+  margin: 0 0 28px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.facebook-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+/* Cartes “fondues” dans le fond */
+.facebook-post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(79, 140, 255, 0.12);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(247, 249, 252, 0.4)
+  );
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 10px 30px rgba(34, 64, 101, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  min-height: 260px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.facebook-post::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(79, 140, 255, 0.18),
+    rgba(80, 227, 194, 0.08),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.facebook-post:hover {
+  transform: translateY(-5px);
+  border-color: rgba(79, 140, 255, 0.25);
+  box-shadow:
+    0 18px 45px rgba(34, 64, 101, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.facebook-post img {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  background: linear-gradient(135deg, #f5f7fb, #eef2f8);
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(34, 64, 101, 0.06);
+}
+
+.facebook-post .post-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  z-index: 1;
+}
+
+.facebook-post p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bouton “Voir sur Facebook” très intégré */
+.facebook-post a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 100px;
+  background: linear-gradient(120deg, var(--blue), var(--blue-deep));
+  color: var(--white);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  align-self: flex-start;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(79, 140, 255, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.facebook-post a:hover {
+  background: linear-gradient(120deg, var(--blue-deep), #2a5bc4);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(79, 140, 255, 0.3);
+}
+
+/* Effet de lueur subtile au survol */
+.facebook-post::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    120px 120px at 20% -20%,
+    rgba(80, 227, 194, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.facebook-post:hover::after {
+  opacity: 1;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .facebook-section {
+    padding: 70px 0 40px;
+  }
+
+  .facebook-section-title {
+    font-size: 26px;
+  }
+
+  .facebook-feed {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding-bottom: 28px;
+  }
+
+  .facebook-post {
+    padding: 14px;
+    min-height: 230px;
+  }
+
+  .facebook-post img {
+    height: 120px;
+    border-radius: 12px;
+  }
+
+  .facebook-post p {
+    font-size: 12px;
+    -webkit-line-clamp: 3;
+  }
+
+  .facebook-post a {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .facebook-section {
+    padding: 60px 0 30px;
+  }
+
+  .facebook-section-title {
+    font-size: 22px;
+  }
+
+  .facebook-feed {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+
+  .facebook-post {
+    padding: 12px;
+    min-height: 210px;
+  }
+
+  .facebook-post img {
+    height: 110px;
+  }
+
+  .facebook-post p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .facebook-post a {
+    padding: 7px 11px;
+  }
+}

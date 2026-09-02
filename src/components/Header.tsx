@@ -30,6 +30,12 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+
+          {/* Lien vers le feed Facebook */}
+          <Link href="/facebook" onClick={() => setOpen(false)}>
+            Facebook
+          </Link>
+
           <Link className="nav-cta mobile-only" href="/contact" onClick={() => setOpen(false)}>
             Parlons de votre projet <span aria-hidden="true">↗</span>
           </Link>
